@@ -6,8 +6,8 @@ Built with Claude, LangGraph, MCP, dbt and DuckDB on the TheLook eCommerce datas
 
 ## Structure
 
-- `data/raw/` — source CSVs (gitignored, never commit raw data)
-- `ingest/` — loads CSVs from `data/raw/` into DuckDB
+- `data/raw/` — TheLook eCommerce export from BigQuery (gitignored, never commit raw data)
+- `ingest/` — loads the BigQuery export from `data/raw/` into DuckDB
 - `dbt/` — dbt models on top of the DuckDB warehouse (week 3)
 - `mcp_server/` — MCP server exposing warehouse data/tools to agents (week 2)
 - `agents/` — LangGraph agent graphs (orchestration, tools, prompts)
@@ -19,7 +19,7 @@ Built with Claude, LangGraph, MCP, dbt and DuckDB on the TheLook eCommerce datas
 ## Conventions
 
 - Python package/dependency management via `pyproject.toml`.
-- Raw data lives only under `data/raw/` and is never committed — ingest scripts
-  read from there and write to DuckDB.
+- Raw data is TheLook eCommerce, exported from BigQuery into `data/raw/` and
+  never committed — ingest scripts read from there and write to DuckDB.
 - Keep dbt models, MCP tools, and LangGraph nodes thin wrappers around the
   DuckDB warehouse; business logic belongs in dbt/SQL where possible.
