@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Revenue-Copilot: raw source data, never commit
+data/raw/*
+!data/raw/.gitkeep
+
+# DuckDB warehouse files
+*.duckdb
+*.duckdb.wal
