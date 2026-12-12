@@ -1,3 +1,10 @@
 {
-  "hooks": {}
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [{ "type": "command", "command": ".claude/hooks/lint.sh" }]
+      }
+    ]
+  }
 }

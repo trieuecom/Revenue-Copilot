@@ -1,4 +1,5 @@
 """Export TheLook from BigQuery into Parquet file then export into DuckDB database."""
+
 import os
 from pathlib import Path
 
@@ -11,8 +12,13 @@ load_dotenv()
 PROJECT = os.environ["GOOGLE_CLOUD_PROJECT"]
 SOURCE = "bigquery-public-data.thelook_ecommerce"
 TABLES = [
-    "orders", "order_items", "products", "users",
-    "events", "inventory_items", "distribution_centers",
+    "orders",
+    "order_items",
+    "products",
+    "users",
+    "events",
+    "inventory_items",
+    "distribution_centers",
 ]
 RAW_DIR = Path("data/raw")
 DB_PATH = "revenue.duckdb"
