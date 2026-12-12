@@ -1,4 +1,4 @@
-"""Export TheLook từ BigQuery ra Parquet rồi nạp vào DuckDB (schema raw)."""
+"""Export TheLook from BigQuery into Parquet file then export into DuckDB database."""
 import os
 from pathlib import Path
 
@@ -21,7 +21,7 @@ DB_PATH = "revenue.duckdb"
 def export(client: bigquery.Client, table: str) -> Path:
     out = RAW_DIR / f"{table}.parquet"
     if out.exists():
-        print(f"skip {table} (đã có)")
+        print(f"skip {table} (already have)")
         return out
     print(f"export {table}...")
     arrow = client.query(f"SELECT * FROM `{SOURCE}.{table}`").to_arrow(

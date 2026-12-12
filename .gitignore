@@ -225,15 +225,17 @@ __marimo__/
 # Revenue-Copilot: raw source data, never commit
 data/raw/*
 !data/raw/.gitkeep
-*.parquet
 
 # DuckDB warehouse files
 *.duckdb
 *.duckdb.wal
 
-# dbt
+# Parquet 
+*.parquet
+
+# dbt 
 dbt/target/
 dbt/logs/
 
-# Claude Code local overrides
+# Claude 
 .claude/settings.local.json
