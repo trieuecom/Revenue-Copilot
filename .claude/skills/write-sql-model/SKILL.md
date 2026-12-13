@@ -51,6 +51,19 @@ In the folder's `schema.yml`, for every model:
 - `unique` + `not_null` on the grain column.
 - `relationships` for each foreign key.
 - `accepted_values` for status/category columns.
+- A range/plausibility test for any numeric or date column, based on what
+  that column actually means — not just "not null":
+  - Money and counts (`cost`, `retail_price`, `spend_usd`, `clicks`,
+    `impressions`) can't be negative: `dbt_utils.accepted_range` with
+    `min_value: 0`.
+  - Bounded scales use their real bounds, e.g. `rating` is
+    `accepted_values: [1, 2, 3, 4, 5]`, a percentage is `0`-`100`.
+  - Dates stay inside the dataset's real window: not before TheLook's
+    start (2019) and not further in the future than the day the table
+    was loaded — flag, don't silently accept, a `delivered_at` that lands
+    after today's run.
+  - Ordering between related timestamps holds, e.g. `review_at` is after
+    `delivered_at`, `delivered_at` is after `created_at`.
 - One-line `description` for the model and each key column.
 
 ## Step 5: Run and verify
